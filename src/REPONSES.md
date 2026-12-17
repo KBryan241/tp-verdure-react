@@ -5,4 +5,5 @@ Q2
     la fonction recoit la liste des données du fichier plantes.js , elle renvoie une copie de la liste et renvoi  chaque elements present dans la liste en affichant la difficulte , le nom , le nom latin et le prix . key sert à selectionner une donné specifique de la lsite .
 
 Q3
+    L'objet LIBELLES  permet de faire l'association entre l'information intermediaire venue d'une data de la liste plante.js et le texte "Interdémiaire" pour un meilleur rendu .
     
