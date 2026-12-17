@@ -9,6 +9,7 @@ import Hero from "./components/Hero.jsx";
 import Footer from "./components/Footer.jsx";
 import CartePlante from "./components/CartePlante.jsx";
 import Header from "./components/Header.jsx";
+import Conseil from "./components/Conseil.jsx";
 
 
 function App() {
@@ -18,10 +19,16 @@ function App() {
     setSombre(!sombre);
   }
 
+  const ListeConseil = [
+    { id: 1, titre: "Arroser moins", texte: " la plupart des plantes meurent d’un excès d’eau, touchez la terre avant d’arroser. " },
+    { id: 2, titre: "Tourner le pot", texte: "un quart de tour chaque semaine pour une pousse bien droite." },
+    { id: 3, titre: "Dépoussiérer", texte: "un chiffon humide sur les feuilles, elles captent mieux la lumière." },
+  ]
+
   return (
     <div className={sombre ? "site sombre" : "site"}>
-      
-      <Header sombre={sombre} onBasculerTheme={basculerTheme}/>
+
+      <Header sombre={sombre} onBasculerTheme={basculerTheme} />
 
       <Hero />
 
@@ -56,6 +63,12 @@ function App() {
           <button type="button" className="bouton">Vider le panier</button>
         </aside>
       </div>
+
+      <section className="conseils">
+        {ListeConseil.map((conseil) => (
+          <Conseil key={conseil.id} titre={conseil.titre} texte={conseil.texte} />
+        ))}
+      </section>
 
       <Footer />
     </div>
