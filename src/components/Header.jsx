@@ -1,4 +1,8 @@
+import { useState } from "react";
+
 function Header({sombre, onBasculerTheme}) {
+  const [theme, setTheme] = useState("")
+
     return (
         <header className="header">
         <a href="#" className="logo">Verdure<span>.</span></a>
@@ -11,7 +15,7 @@ function Header({sombre, onBasculerTheme}) {
         </nav>
         <div className="header-actions">
           <button type="button" className="bouton-theme" onClick={onBasculerTheme}>
-            Thème sombre
+            {!sombre ? "Thème sombre" : "Thème clair"}
           </button>
           <a href="#panier" className="bouton bouton-contour">Mon panier</a>
         </div>
