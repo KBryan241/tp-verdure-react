@@ -10,7 +10,7 @@ function Header({sombre, onBasculerTheme}) {
           <ul className="menu">
             <li><a href="#" className="actif">Accueil</a></li>
             <li><a href="#boutique">Boutique</a></li>
-            <li><a href="#">Contact</a></li>
+            <li><a href="#">Contact</a></li> 
           </ul>
         </nav>
         <div className="header-actions">
