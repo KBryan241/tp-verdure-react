@@ -4,12 +4,12 @@
 
 import { useState } from "react";
 import { plantes } from "./data/plantes.js";
-import { formaterPrix } from "./utils/format.js";
 import Hero from "./components/Hero.jsx";
 import Footer from "./components/Footer.jsx";
 import CartePlante from "./components/CartePlante.jsx";
 import Header from "./components/Header.jsx";
 import Conseil from "./components/Conseil.jsx";
+import Bandeau from "./components/Bandeau.jsx";
 
 
 function App() {
@@ -20,7 +20,7 @@ function App() {
   }
 
   const ListeConseil = [
-    { id: 1, titre: "Arroser moins", texte: " la plupart des plantes meurent d’un excès d’eau, touchez la terre avant d’arroser. " },
+    { id: 1, titre: "Arroser moins", texte: "la plupart des plantes meurent d’un excès d’eau, touchez la terre avant d’arroser. " },
     { id: 2, titre: "Tourner le pot", texte: "un quart de tour chaque semaine pour une pousse bien droite." },
     { id: 3, titre: "Dépoussiérer", texte: "un chiffon humide sur les feuilles, elles captent mieux la lumière." },
   ]
@@ -29,6 +29,8 @@ function App() {
     <div className={sombre ? "site sombre" : "site"}>
 
       <Header sombre={sombre} onBasculerTheme={basculerTheme} />
+
+      <Bandeau message={"Livraison offerte dès 40 € d’achat"}/>
 
       <Hero />
 

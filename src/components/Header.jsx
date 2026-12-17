@@ -1,8 +1,4 @@
-import { useState } from "react";
-
 function Header({sombre, onBasculerTheme}) {
-  const [theme, setTheme] = useState("")
-
     return (
         <header className="header">
         <a href="#" className="logo">Verdure<span>.</span></a>
