@@ -18,7 +18,7 @@ Q4
   |__Panier()
   |
   |__Footer()
-
-  parce que si l'etat n'est pas dans le parent ,le thème ne peut pas s'appliqué à tous les composants du site .
-
-fonctionnalité n2 : Bryan 
+ parce que si l'etat n'est pas dans le parent ,le thème ne peut pas s'appliqué à tous les composants du site .
+ 
+fonctionnalité N1 : Wissem
+fonctionnalité N2 : Bryan 
