@@ -22,6 +22,6 @@ Q4
  
 fonctionnalité N1 : Wissem
 fonctionnalité N2 : Bryan 
-
-
+fonctionnalité N3: Bryan
+fonctionnalité N4: Bryan
 fonctionnalité N5 : Wissem
