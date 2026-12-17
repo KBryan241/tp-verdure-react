@@ -6,4 +6,17 @@ Q2
 
 Q3
     L'objet LIBELLES  permet de faire l'association entre l'information intermediaire venue d'une data de la liste plante.js et le texte "Interdémiaire" pour un meilleur rendu .
-    
+
+Q4
+ App --- Header(onBasculerTheme)
+  |__Hero()
+  |
+  |__BoutiqueEntete(plantes)
+  |
+  |__CarteProduit(plante,libelle)
+  |
+  |__Panier()
+  |
+  |__Footer()
+
+  parce que si l'etat n'est pas dans le parent ,le thème ne peut pas s'appliqué à tous les composants du site .
