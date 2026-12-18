@@ -10,10 +10,17 @@ import CartePlante from "./components/CartePlante.jsx";
 import Header from "./components/Header.jsx";
 import Conseil from "./components/Conseil.jsx";
 import Bandeau from "./components/Bandeau.jsx";
+import BarreRecherche from "./components/BarreRecherche.jsx";
+import NombrePlante from "./components/NombrePlante.jsx";
 
 
 function App() {
   const [sombre, setSombre] = useState(false);
+
+  const [recherche, setRecherche] = useState("");
+  const [liste, setListe] = useState(plantes);
+  const texte = recherche.toLowerCase();
+  const planteRecherche = liste.filter((l) => `${l.nom} ${l.nomLatin}`.toLowerCase().includes(texte));
 
   function basculerTheme() {
     setSombre(!sombre);
@@ -30,7 +37,7 @@ function App() {
 
       <Header sombre={sombre} onBasculerTheme={basculerTheme} />
 
-      <Bandeau message={"Livraison offerte dès 40 € d’achat"}/>
+      <Bandeau message={"Livraison offerte dès 40 € d’achat"} />
 
       <Hero />
 
@@ -38,11 +45,11 @@ function App() {
         <section className="boutique">
           <div className="boutique-entete">
             <h2>Toutes nos plantes</h2>
-            <p className="nb-plantes">{plantes.length} plantes</p>
+            <NombrePlante OnRecherche={planteRecherche} />
           </div>
 
           <div className="outils">
-            <input type="search" placeholder="Rechercher une plante…" />
+            <BarreRecherche valeur={recherche} onChange={setRecherche} />
             <select>
               <option value="toutes">Toutes les difficultés</option>
               <option value="facile">Facile</option>
@@ -52,7 +59,7 @@ function App() {
           </div>
 
           <div className="produits">
-            {plantes.map((plante) => (
+            {planteRecherche.map((plante) => (
               <CartePlante key={plante.id} plante={plante} />
             ))}
           </div>
