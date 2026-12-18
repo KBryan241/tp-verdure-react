@@ -10,31 +10,60 @@ import CartePlante from "./components/CartePlante.jsx";
 import Header from "./components/Header.jsx";
 import Conseil from "./components/Conseil.jsx";
 import Bandeau from "./components/Bandeau.jsx";
+import FiltrePlante from "./components/FiltrePlante.jsx";
 import BarreRecherche from "./components/BarreRecherche.jsx";
 import NombrePlante from "./components/NombrePlante.jsx";
 
-
 function App() {
   const [sombre, setSombre] = useState(false);
+  const [filtreDifficulte, setFiltreDifficulte] = useState("toutes");
 
   const [recherche, setRecherche] = useState("");
   const [liste, setListe] = useState(plantes);
   const texte = recherche.toLowerCase();
-  const planteRecherche = liste.filter((l) => `${l.nom} ${l.nomLatin}`.toLowerCase().includes(texte));
 
   function basculerTheme() {
     setSombre(!sombre);
   }
 
+  const planteFiltrees = plantes.filter((plante) => {
+    console.log(plante.difficulte, filtreDifficulte);
+    return (
+      filtreDifficulte === "toutes" || plante.difficulte === filtreDifficulte
+    );
+  });
+
+  const planteRecherche =
+    filtreDifficulte === "toutes"
+      ? liste.filter((l) =>
+          `${l.nom} ${l.nomLatin}`.toLowerCase().includes(texte),
+        )
+      : planteFiltrees.filter((l) =>
+          `${l.nom} ${l.nomLatin}`.toLowerCase().includes(texte),
+        );
+
   const ListeConseil = [
-    { id: 1, titre: "Arroser moins", texte: "la plupart des plantes meurent d’un excès d’eau, touchez la terre avant d’arroser. " },
-    { id: 2, titre: "Tourner le pot", texte: "un quart de tour chaque semaine pour une pousse bien droite." },
-    { id: 3, titre: "Dépoussiérer", texte: "un chiffon humide sur les feuilles, elles captent mieux la lumière." },
-  ]
+    {
+      id: 1,
+      titre: "Arroser moins",
+      texte:
+        "la plupart des plantes meurent d’un excès d’eau, touchez la terre avant d’arroser. ",
+    },
+    {
+      id: 2,
+      titre: "Tourner le pot",
+      texte: "un quart de tour chaque semaine pour une pousse bien droite.",
+    },
+    {
+      id: 3,
+      titre: "Dépoussiérer",
+      texte:
+        "un chiffon humide sur les feuilles, elles captent mieux la lumière.",
+    },
+  ];
 
   return (
     <div className={sombre ? "site sombre" : "site"}>
-
       <Header sombre={sombre} onBasculerTheme={basculerTheme} />
 
       <Bandeau message={"Livraison offerte dès 40 € d’achat"} />
@@ -45,17 +74,16 @@ function App() {
         <section className="boutique">
           <div className="boutique-entete">
             <h2>Toutes nos plantes</h2>
+
             <NombrePlante OnRecherche={planteRecherche} />
           </div>
 
           <div className="outils">
             <BarreRecherche valeur={recherche} onChange={setRecherche} />
-            <select>
-              <option value="toutes">Toutes les difficultés</option>
-              <option value="facile">Facile</option>
-              <option value="intermediaire">Intermédiaire</option>
-              <option value="expert">Expert</option>
-            </select>
+            <FiltrePlante
+              value={filtreDifficulte}
+              onChange={setFiltreDifficulte}
+            />
           </div>
 
           <div className="produits">
@@ -69,13 +97,19 @@ function App() {
           <h2>Mon panier (0)</h2>
           <p className="panier-vide">Votre panier est vide.</p>
           <p className="panier-total">Total : 0,00 €</p>
-          <button type="button" className="bouton">Vider le panier</button>
+          <button type="button" className="bouton">
+            Vider le panier
+          </button>
         </aside>
       </div>
 
       <section className="conseils">
         {ListeConseil.map((conseil) => (
-          <Conseil key={conseil.id} titre={conseil.titre} texte={conseil.texte} />
+          <Conseil
+            key={conseil.id}
+            titre={conseil.titre}
+            texte={conseil.texte}
+          />
         ))}
       </section>
 
