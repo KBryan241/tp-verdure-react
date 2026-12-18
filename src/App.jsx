@@ -10,15 +10,21 @@ import CartePlante from "./components/CartePlante.jsx";
 import Header from "./components/Header.jsx";
 import Conseil from "./components/Conseil.jsx";
 import Bandeau from "./components/Bandeau.jsx";
+import FiltrePlante from "./components/FiltrePlante.jsx";
 
 
 function App() {
   const [sombre, setSombre] = useState(false);
+  const [filtreDifficulte, setFiltreDifficulte]= useState("toutes")
 
   function basculerTheme() {
     setSombre(!sombre);
   }
-
+  
+  const planteFiltrees = plantes.filter((plante)=>{
+    console.log(plante.difficulte, filtreDifficulte)
+    return  filtreDifficulte === "toutes" || plante.difficulte === filtreDifficulte
+})
   const ListeConseil = [
     { id: 1, titre: "Arroser moins", texte: "la plupart des plantes meurent d’un excès d’eau, touchez la terre avant d’arroser. " },
     { id: 2, titre: "Tourner le pot", texte: "un quart de tour chaque semaine pour une pousse bien droite." },
@@ -38,21 +44,16 @@ function App() {
         <section className="boutique">
           <div className="boutique-entete">
             <h2>Toutes nos plantes</h2>
-            <p className="nb-plantes">{plantes.length} plantes</p>
+            <p className="nb-plantes">{planteFiltrees.length} plantes</p>
           </div>
 
           <div className="outils">
             <input type="search" placeholder="Rechercher une plante…" />
-            <select>
-              <option value="toutes">Toutes les difficultés</option>
-              <option value="facile">Facile</option>
-              <option value="intermediaire">Intermédiaire</option>
-              <option value="expert">Expert</option>
-            </select>
+            <FiltrePlante value={filtreDifficulte} onChange={setFiltreDifficulte}/>
           </div>
 
           <div className="produits">
-            {plantes.map((plante) => (
+            {planteFiltrees.map((plante) => (
               <CartePlante key={plante.id} plante={plante} />
             ))}
           </div>
